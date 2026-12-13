@@ -68,3 +68,24 @@ Time complexity for M4
     
     Store.find_product (worst case) = O(n)
 
+Time complexity for M5
+
+    BTSNode.get = O(n)
+
+    BTSNode.put = O(n)
+
+    BTSNode.floor = O(n)
+
+    BTSNode.ceil = O(n)
+
+    BTSNode.remove = O(n)
+
+    BTSNode.rotate_left = O(1)
+
+    BTSNode.rotate_right = O(1)
+
+    HeapPriorityQueue.insert = O(log n)
+
+    HeapPriorityQueue.insert = O(1)
+
+    HeapPriorityQueue.insert = O(log n)
