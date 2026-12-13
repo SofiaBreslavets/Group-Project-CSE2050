@@ -5,6 +5,8 @@ from product import Product
 from order import Order
 from cart import ShoppingCart
 from hash_mapping import HashMapping
+from bst import BSTNode
+from priority_queue import HeapPriorityQueue
 from algorithms import (
     bubble_sort,
     selection_sort,
@@ -46,7 +48,12 @@ class Store:
         self.product_ids.append(product.product_id)
         self.price.append(product.price)
         self.product_map.put(product.product_id, product)
+        if self.price_bst is None:
+            self.price_bst = BSTNode(product.price, [product])
+        else:
+            self.price_bst = self.price_bst.put(product.price, product)
         return True 
+
 
     def find_customer(self, customer_id: str):
         """ Returns customer object if found, otherwise returns None"""
@@ -58,6 +65,20 @@ class Store:
             return self.product_map.get(product_id)
         except KeyError:
             return None
+
+    def find_product_at_or_below_price(self, price):
+        """Returns the first product at the greatest stored price less or equal than given price, or None"""
+        if self.price_bst is None:
+            return None
+        node = self.price_bst.floor(price)
+        return node.value[0] if node is not None else None
+
+    def find_product_at_or_above_price(self, price):
+        """Returns the first product at the smallest stored price greater or equal to the given price, or None"""
+        if self.price_bst is None:
+            return None
+        node = self.price_bst.ceil(price)
+        return node.value[0] if node is not None else None
 
     def find_order(self, order_id: str):
         """ Returns order object if found, otherwise returns None"""
@@ -79,6 +100,29 @@ class Store:
         self.orders.append(order)
         self.order_queue.enqueue(order) 
         customer.cart.clear()
+        return order
+
+    def add_priority_order(self, order_id: str, priority: int):
+        """Places an existing order in the priority queue as a rush order.
+        Priority: 1 = Overnight, 2 = Expedited, 3 = Standard.
+        Returns False for an unknown order, an invalid priority, or an order
+        that is already a rush order."""
+        if type(priority) is not int or priority not in (1, 2, 3):
+            return False
+        order = self.find_order(order_id)
+        if order is None or order_id in self.priority_order_ids:
+            return False
+        self.priority_queue.insert(order, priority)
+        self.priority_order_ids.add(order_id)
+        return True
+
+    def process_priority_order(self):
+        """Removes and returns the highest-priority rush order, or None if none waiting"""
+        if self.priority_queue.is_empty():
+            return None
+        order = self.priority_queue.remove_min()
+        order.set_status("PROCESSING")
+        self.processed_stack.push(order)
         return order
     
     def process_next_order(self):
