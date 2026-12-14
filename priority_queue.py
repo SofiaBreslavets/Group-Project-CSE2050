@@ -1,3 +1,7 @@
+class PriorityQueueEmptyError(IndexError, RuntimeError):
+    """Exception raised when an operation requires a non-empty priority queue."""
+
+
 class PriorityEntry:
     def __init__(self, item, priority, sequence=0):
         """ Initializes a Priority Entry with an item, priority, and sequence number"""
@@ -49,14 +53,14 @@ class HeapPriorityQueue:
     def find_min(self):
         """ Returns the item with the minimum priority queue without removing it. Raises an error if queue is empty"""
         if self.is_empty():
-            raise IndexError("Priority queue is empty")
+            raise PriorityQueueEmptyError("Priority queue is empty")
 
         return self.heap[0].item
 
     def remove_min(self):
         """ Removes the item with the minimum priority from the queue. Raises an error if queue is empty"""
         if self.is_empty():
-            raise IndexError("Priority queue is empty")
+            raise PriorityQueueEmptyError("Priority queue is empty")
 
         minimum = self.heap[0].item
 
