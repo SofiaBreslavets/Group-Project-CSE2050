@@ -182,6 +182,3 @@ class Store:
 
     def quick_select_products(self, k: int):
         return self.quick_select_product(k)
-
-# Backward-compatible lowercase name used by earlier local tests.
-store = Store
