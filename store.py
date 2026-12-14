@@ -4,7 +4,7 @@ from customer import Customer
 from product import Product
 from order import Order
 from cart import ShoppingCart
-from hash_mapping import HashMapping
+from hash_mapping import hash_mapping
 from bst import BSTNode
 from priority_queue import HeapPriorityQueue
 from algorithms import (
@@ -26,7 +26,10 @@ class Store:
         self.customer_ids: list[str] = []
         self.products: list[Product] = []
         self.product_ids: list[str] = []
-        self.product_map = HashMapping()
+        self.product_map = hash_mapping()
+        self.price_bst = None
+        self.priority_queue = HeapPriorityQueue()
+        self.priority_order_ids = set()
         self.price: list[float] = []
         self.orders: list[Order] = []
         self.order_queue = OrderQueue()
@@ -113,6 +116,7 @@ class Store:
         if order is None or order_id in self.priority_order_ids:
             return False
         self.priority_queue.insert(order, priority)
+        self.order_queue.remove(order)
         self.priority_order_ids.add(order_id)
         return True
 
@@ -177,4 +181,4 @@ class Store:
         return quick_select(self, self.products, k)
 
     def quick_select_products(self, k: int):
-        return self.quick_select_product(k)
+        return self.quick_select_produc
