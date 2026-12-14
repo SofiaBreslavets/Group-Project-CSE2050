@@ -98,7 +98,7 @@ class Store:
             return None
         
         self.order_counter += 1
-        order = Order(f"O{self.order_counter}", customer, list(customer.cart.get_items()))
+        order = Order(f"ORD-{self.order_counter:03d}", customer, list(customer.cart.get_items()))
         
         self.orders.append(order)
         self.order_queue.enqueue(order) 
@@ -140,7 +140,7 @@ class Store:
     def get_order_history(self):
         """Returns a list of processed orders in order (most recent first)"""
         history = []
-        curr = self.processed_stack.LinkedList._head
+        curr = self.processed_stack.linked_list._head
         while curr:
             history.append(curr.item)
             curr = curr.link
@@ -182,3 +182,6 @@ class Store:
 
     def quick_select_products(self, k: int):
         return self.quick_select_product(k)
+
+# Backward-compatible lowercase name used by earlier local tests.
+store = Store
