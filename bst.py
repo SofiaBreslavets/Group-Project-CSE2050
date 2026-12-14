@@ -23,20 +23,19 @@ class BSTNode:
             self._height(node.left),
             self._height(node.right)
         )
-
     def _rebalance(self):
-        """Restores AVL balance and returns the root of this subtree."""
+        """Restores balance based on subtree weights and returns the root of this subtree."""
         self._update_weight()
-        left_height = self._height(self.left)
-        right_height = self._height(self.right)
+        left_weight = self._weight(self.left)
+        right_weight = self._weight(self.right)
 
-        if left_height - right_height > 1:
-            if self._height(self.left.left) < self._height(self.left.right):
+        if left_weight >= 4 and left_weight >= 4 * right_weight:
+            if self.left is not None and self._weight(self.left.right) > self._weight(self.left.left):
                 self.left = self.left.rotate_left()
             return self.rotate_right()
 
-        if right_height - left_height > 1:
-            if self._height(self.right.right) < self._height(self.right.left):
+        if right_weight >= 4 and right_weight >= 4 * left_weight:
+            if self.right is not None and self._weight(self.right.left) > self._weight(self.right.right):
                 self.right = self.right.rotate_right()
             return self.rotate_left()
 
