@@ -6,7 +6,7 @@ from order import Order
 from cart import ShoppingCart
 from hash_mapping import hash_mapping
 from bst import BSTNode
-from priority_queue import HeapPriorityQueue
+from priority_queue import (HeapPriorityQueue, PriorityEntry)
 from algorithms import (
     bubble_sort,
     selection_sort,
@@ -181,4 +181,4 @@ class Store:
         return quick_select(self, self.products, k)
 
     def quick_select_products(self, k: int):
-        return self.quick_select_produc
+        return self.quick_select_product(k)
