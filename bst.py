@@ -140,11 +140,11 @@ class BSTNode:
             
             # C2: only right child
             if self.left is None:
-                return self.right._rebalance() if self.right is not None else None
+                return self.right
             
             # C3: only left child
             if self.right is None:
-                return self.left._rebalance() if self.left is not None else None
+                return self.left
             
             # C4: two children
             suc = self.right
@@ -154,7 +154,8 @@ class BSTNode:
             self.value = list(suc.value)
             self.right = self.right.remove(suc.key)
 
-        return self._rebalance()
+        self._update_weight()
+        return self
  
 
     def rotate_left(self, parent=None):
