@@ -140,11 +140,11 @@ class BSTNode:
             
             # C2: only right child
             if self.left is None:
-                return self.right
+                return self.right._rebalance() if self.right is not None else None
             
             # C3: only left child
             if self.right is None:
-                return self.left
+                return self.left._rebalance() if self.left is not None else None
             
             # C4: two children
             suc = self.right
