@@ -23,23 +23,40 @@ class BSTNode:
             self._height(node.left),
             self._height(node.right)
         )
+    def remove(self, key):
+        """ Removes the node with the given key. Returns the root of the subtree after the node is removed"""
+        if key < self.key:
+            if self.left is None:
+                raise KeyError(key)
+            self.left = self.left.remove(key)
 
-    def _rebalance(self):
-        """Restores AVL balance and returns the root of this subtree."""
+        elif key > self.key:
+            if self.right is None:
+                raise KeyError(key)
+            self.right = self.right.remove(key)
+
+        else:
+            # C1: no children
+            if self.left is None and self.right is None:
+                return None
+
+            # C2: only right child
+            if self.left is None:
+                return self.right
+
+            # C3: only left child
+            if self.right is None:
+                return self.left
+
+            # C4: two children
+            suc = self.right
+            while suc.left is not None:
+                suc = suc.left
+            self.key = suc.key
+            self.value = list(suc.value)
+            self.right = self.right.remove(suc.key)
+
         self._update_weight()
-        left_height = self._height(self.left)
-        right_height = self._height(self.right)
-
-        if left_height - right_height > 1:
-            if self._height(self.left.left) < self._height(self.left.right):
-                self.left = self.left.rotate_left()
-            return self.rotate_right()
-
-        if right_height - left_height > 1:
-            if self._height(self.right.right) < self._height(self.right.left):
-                self.right = self.right.rotate_right()
-            return self.rotate_left()
-
         return self
 
     def get(self, key):
