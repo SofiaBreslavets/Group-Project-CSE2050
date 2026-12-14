@@ -3,10 +3,9 @@ from order_queue import OrderQueue
 from customer import Customer
 from product import Product
 from order import Order
-from cart import ShoppingCart
 from hash_mapping import hash_mapping
 from bst import BSTNode
-from priority_queue import (HeapPriorityQueue, PriorityEntry)
+from priority_queue import HeapPriorityQueue
 from algorithms import (
     bubble_sort,
     selection_sort,
@@ -182,3 +181,6 @@ class Store:
 
     def quick_select_products(self, k: int):
         return self.quick_select_product(k)
+
+# Backward-compatible lowercase name used by earlier local tests.
+store = Store
