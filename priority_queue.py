@@ -49,14 +49,14 @@ class HeapPriorityQueue:
     def find_min(self):
         """ Returns the item with the minimum priority queue without removing it. Raises an error if queue is empty"""
         if self.is_empty():
-            raise IndexError("Priority queue is empty")
+            return None
 
         return self.heap[0].item
 
     def remove_min(self):
         """ Removes the item with the minimum priority from the queue. Raises an error if queue is empty"""
         if self.is_empty():
-            raise IndexError("Priority queue is empty")
+            return None
 
         minimum = self.heap[0].item
 
