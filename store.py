@@ -119,15 +119,20 @@ class Store:
         self.priority_order_ids.add(order_id)
         return True
 
-    def process_priority_order(self):
+   # def process_priority_order(self):
         """Removes and returns the highest-priority rush order, or None if none waiting"""
         if self.priority_queue.is_empty():
             return None
         order = self.priority_queue.remove_min()
         order.set_status("PROCESSING")
         self.processed_stack.push(order)
-        return order
-    
+        return order #
+
+    def process_priority_order(self):
+        if self.priority_queue.is_empty():
+            return None
+        order = self.priority_queue.remove_min()
+
     def process_next_order(self):
         """ Processestthe next order in the checkout queue, returns the order"""
         if self.checkout_queue.is_empty(): 
