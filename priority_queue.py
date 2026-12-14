@@ -94,4 +94,4 @@ class HeapPriorityQueue:
 
     def is_empty(self):
         """ Returns True if the queue is empty, False otherwise"""
-        return len(self.heap) == 0:
+        return len(self.heap) == 0
