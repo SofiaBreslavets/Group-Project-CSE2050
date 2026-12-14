@@ -90,9 +90,9 @@ class BSTNode:
         left_weight = self._weight(self.left)
         right_weight = self._weight(self.right)
  
-        if left_weight >= 4 * right_weight:
+        if left_weight >= 4 and left_weight >= 4 * right_weight:
             return self.rotate_right(None)
-        if right_weight >= 4 * left_weight:
+        if right_weight >= 4 and right_weight >= 4 * left_weight:
             return self.rotate_left(None)
         return self
  
