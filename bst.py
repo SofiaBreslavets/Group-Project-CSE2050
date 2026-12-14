@@ -23,23 +23,40 @@ class BSTNode:
             self._height(node.left),
             self._height(node.right)
         )
-    def _rebalance(self):
-        """Restores balance based on subtree weights and returns the root of this subtree."""
-        self._update_weight()
-        left_weight = self._weight(self.left)
-        right_weight = self._weight(self.right)
+    def remove(self, key):
+        """ Removes the node with the given key. Returns the root of the subtree after the node is removed"""
+        if key < self.key:
+            if self.left is None:
+                raise KeyError(key)
+            self.left = self.left.remove(key)
 
-        if left_weight >= 4 and left_weight >= 4 * right_weight:
-            if self.left is not None and self._weight(self.left.right) > self._weight(self.left.left):
-                self.left = self.left.rotate_left()
-            return self.rotate_right()
+        elif key > self.key:
+            if self.right is None:
+                raise KeyError(key)
+            self.right = self.right.remove(key)
 
-        if right_weight >= 4 and right_weight >= 4 * left_weight:
-            if self.right is not None and self._weight(self.right.left) > self._weight(self.right.right):
-                self.right = self.right.rotate_right()
-            return self.rotate_left()
+        else:
+            # C1: no children
+            if self.left is None and self.right is None:
+                return None
+            
+            # C2: only right child
+            if self.left is None:
+                return self.right
+            
+            # C3: only left child
+            if self.right is None:
+                return self.left
+            
+            # C4: two children
+            suc = self.right
+            while suc.left is not None:
+                suc = suc.left
+            self.key = suc.key
+            self.value = list(suc.value)
+            self.right = self.right.remove(suc.key)
 
-        return self
+        return self._rebalance()
  
     def get(self, key):
         """ Returns the node with the given key or raises an error if it is not found"""
