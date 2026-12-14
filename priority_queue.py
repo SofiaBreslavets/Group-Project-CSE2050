@@ -26,7 +26,7 @@ class HeapPriorityQueue:
 
     def insert(self, item, priority):
         """ Inserts an item into a priority queue based on the given priority"""
-        if priority not in (1, 2, 3):
+        if type(priority) is not int or priority not in (1, 2, 3):
             raise ValueError("Priority must be 1, 2, or 3")
 
         entry = PriorityEntry(item, priority, self.counter)
