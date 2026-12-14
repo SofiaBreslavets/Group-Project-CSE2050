@@ -40,17 +40,6 @@ class BSTNode:
                 self.right = self.right.rotate_right()
             return self.rotate_left()
 
-        left_weight = self._weight(self.left)
-        right_weight = self._weight(self.right)
-        if left_weight >= 4 and left_weight >= 4 * right_weight:
-            if self.left is not None and self._height(self.left.left) < self._height(self.left.right):
-                self.left = self.left.rotate_left()
-            return self.rotate_right()
-        if right_weight >= 4 and right_weight >= 4 * left_weight:
-            if self.right is not None and self._height(self.right.right) < self._height(self.right.left):
-                self.right = self.right.rotate_right()
-            return self.rotate_left()
-
         return self
  
     def get(self, key):
