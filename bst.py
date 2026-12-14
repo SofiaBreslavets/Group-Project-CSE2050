@@ -14,6 +14,44 @@ class BSTNode:
     def _update_weight(self):
         """ Updates the weight of the node, counting its children"""
         self.weight = 1 + self._weight(self.left) + self._weight(self.right)
+
+    def _height(self, node):
+        """Returns the height of a node or 0 when node is None."""
+        if node is None:
+            return 0
+        return 1 + max(
+            self._height(node.left),
+            self._height(node.right)
+        )
+
+    def _rebalance(self):
+        """Restores AVL balance and returns the root of this subtree."""
+        self._update_weight()
+        left_height = self._height(self.left)
+        right_height = self._height(self.right)
+
+        if left_height - right_height > 1:
+            if self._height(self.left.left) < self._height(self.left.right):
+                self.left = self.left.rotate_left()
+            return self.rotate_right()
+
+        if right_height - left_height > 1:
+            if self._height(self.right.right) < self._height(self.right.left):
+                self.right = self.right.rotate_right()
+            return self.rotate_left()
+
+        left_weight = self._weight(self.left)
+        right_weight = self._weight(self.right)
+        if left_weight >= 4 and left_weight >= 4 * right_weight:
+            if self.left is not None and self._height(self.left.left) < self._height(self.left.right):
+                self.left = self.left.rotate_left()
+            return self.rotate_right()
+        if right_weight >= 4 and right_weight >= 4 * left_weight:
+            if self.right is not None and self._height(self.right.right) < self._height(self.right.left):
+                self.right = self.right.rotate_right()
+            return self.rotate_left()
+
+        return self
  
     def get(self, key):
         """ Returns the node with the given key or raises an error if it is not found"""
@@ -69,8 +107,7 @@ class BSTNode:
             else:
                 self.value.append(value)
             return self                      
- 
-        old_weight = self.weight
+
         if key < self.key:
             if self.left is None:
                 self.left = BSTNode(key, value)
@@ -81,20 +118,8 @@ class BSTNode:
                 self.right = BSTNode(key, value)
             else:
                 self.right = self.right.put(key, value)
- 
-        self._update_weight()
- 
-        if self.weight == old_weight:        
-            return self
- 
-        left_weight = self._weight(self.left)
-        right_weight = self._weight(self.right)
- 
-        if left_weight >= 4 and left_weight >= 4 * right_weight:
-            return self.rotate_right(None)
-        if right_weight >= 4 and right_weight >= 4 * left_weight:
-            return self.rotate_left(None)
-        return self
+
+        return self._rebalance()
  
     def remove(self, key):
         """ Removes the node with the given key. Returns the root of the subtree after the node is removed"""
@@ -126,11 +151,10 @@ class BSTNode:
             while suc.left is not None:
                 suc = suc.left
             self.key = suc.key
-            self.value = suc.value
+            self.value = list(suc.value)
             self.right = self.right.remove(suc.key)
- 
-        self._update_weight()
-        return self
+
+        return self._rebalance()
  
 
     def rotate_left(self, parent=None):
